@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   设计系统：温暖生活橙 × 本地探店 Agent
+   主色：#FF6200（美团橙）
+   背景：#FFF7F0（米白）
+   手机端优先，最大宽度480px
+   ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 1rem;
+  --primary: oklch(0.62 0.22 38);
+  --primary-foreground: oklch(1 0 0);
+  --background: oklch(0.99 0.008 60);
+  --foreground: oklch(0.15 0.01 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 60);
+  --secondary: oklch(0.96 0.015 60);
+  --secondary-foreground: oklch(0.4 0.02 60);
+  --muted: oklch(0.95 0.01 60);
+  --muted-foreground: oklch(0.55 0.015 60);
+  --accent: oklch(0.96 0.015 60);
+  --accent-foreground: oklch(0.15 0.01 60);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.91 0.012 60);
+  --input: oklch(0.91 0.012 60);
+  --ring: oklch(0.62 0.22 38);
+
+  /* 自定义颜色变量 */
+  --orange: #FF6200;
+  --orange-light: #FF8C42;
+  --orange-pale: #FFF0E6;
+  --orange-bg: #FFF7F0;
+  --blue-j: #2D9CDB;
+  --blue-j-pale: #EBF6FD;
+  --green-ok: #27AE60;
+  --gold: #F2C94C;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --shadow-card: 0 2px 16px rgba(255, 98, 0, 0.08);
+  --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: #F5F5F5;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /* 手机端容器 */
+  .phone-container {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: var(--orange-bg);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* 橙色渐变Hero */
+  .hero-gradient {
+    background: linear-gradient(160deg, #FF6200 0%, #FF8C42 60%, #FFB347 100%);
+  }
+
+  /* 方案卡片 */
+  .plan-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .plan-card:hover {
+    box-shadow: 0 4px 24px rgba(255, 98, 0, 0.15);
+    transform: translateY(-1px);
+  }
+
+  /* J人模式标签 */
+  .tag-j {
+    background: var(--blue-j-pale);
+    color: var(--blue-j);
+    border: 1px solid rgba(45, 156, 219, 0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* P人模式标签 */
+  .tag-p {
+    background: var(--orange-pale);
+    color: var(--orange);
+    border: 1px solid rgba(255, 98, 0, 0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* 亮点标记 */
+  .highlight-tag {
+    background: linear-gradient(90deg, #FFF3E0, #FFE0B2);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 6px 6px 0;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--text-primary);
+    display: inline-block;
+    margin: 2px 0;
+  }
+
+  /* 橙色主按钮 */
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6200, #FF8C42);
+    color: white;
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    width: 100%;
+    transition: all 0.15s ease-out;
+    box-shadow: 0 4px 12px rgba(255, 98, 0, 0.3);
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(255, 98, 0, 0.2);
+  }
+
+  /* 摇签桶浮层 */
+  .qian-overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(20,10,0,0.95) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  /* 骨架屏 */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* 摇签动画 */
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-8deg); }
+    30% { transform: rotate(8deg); }
+    45% { transform: rotate(-6deg); }
+    60% { transform: rotate(6deg); }
+    75% { transform: rotate(-3deg); }
+    90% { transform: rotate(3deg); }
+  }
+
+  .shake-anim {
+    animation: shake 0.6s ease-in-out;
+  }
+
+  /* 签文飞入 */
+  @keyframes signFlyIn {
+    from {
+      opacity: 0;
+      transform: translateY(-30px) rotate(-5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  .sign-fly-in {
+    animation: signFlyIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  /* 卡片展开 */
+  @keyframes expandCard {
+    from {
+      opacity: 0;
+      transform: scaleY(0.95) translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: scaleY(1) translateY(0);
+    }
+  }
+
+  .expand-card {
+    animation: expandCard 0.25s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    transform-origin: top;
+  }
+
+  /* 淡入 */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up {
+    animation: fadeInUp 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes reflectionFadeIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0)   scale(1); }
+  }
+  @keyframes reflectionFadeOut {
+    from { opacity: 1; transform: translateY(0)   scale(1);    max-height: 400px; }
+    to   { opacity: 0; transform: translateY(-8px) scale(0.97); max-height: 0; }
+  }
+  .reflection-fade-out {
+    animation: reflectionFadeOut 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    overflow: hidden;
+  }
+
+  @keyframes priceJump {
+    0%   { transform: scale(1.3) translateY(-4px); opacity: 0.6; color: #FFB74D; }
+    60%  { transform: scale(1.08) translateY(1px); opacity: 1; }
+    100% { transform: scale(1)    translateY(0);   opacity: 1; color: #FF6200; }
+  }
+
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+}
